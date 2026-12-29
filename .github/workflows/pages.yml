@@ -22,10 +22,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tools/build.mjs
+      # 公開停止中。戻すときは次の行の # を外し、path を dist にする
+      # - run: node tools/build.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: closed
   deploy:
     needs: build
     runs-on: ubuntu-latest
